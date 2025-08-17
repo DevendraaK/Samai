@@ -1,7 +1,7 @@
 /* ======= Theme Variables ======= */
 :root {
     --bg: #f8f9fa; /* light white/grey background */
-    --panel: linear-gradient(180deg, #ffffff, #f1f4f8); /* subtle gradient for cards */
+    --panel: linear-gradient(180deg, #ffffff, #f1f4f8); 
     --muted: #6c757d; /* muted text */
     --accent: #0d6efd; /* soft blue */
     --accent-dark: #084298; /* darker blue */
