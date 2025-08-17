@@ -1,0 +1,248 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var punchInTime = ViewBag.PunchInTime ?? "—";
+    var punchOutTime = ViewBag.PunchOutTime ?? "—";
+    var showPunchIn = ViewBag.ShowPunchIn ?? false;
+    var showPunchOut = ViewBag.ShowPunchOut ?? false;
+    var availableCasualLeave = ViewBag.AvailableCasualLeave ?? "0";
+    var attendanceHistory = ViewBag.AttendanceHistory as List<Samai.Models.Attendance>;
+}
+
+<div class="topbar">
+    <h2>Welcome, @User.Identity.Name</h2>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Clock and Attendance Card -->
+    <div class="card">
+        <div class="card-title">Today's Attendance</div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="clock-container">
+                    <div id="liveTime" class="clock-time">--:-- --</div>
+                    <div id="liveDate" class="clock-date">Loading date...</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="attendance-info">
+                    <div class="attendance-row">
+                        <span class="label">Punch In:</span>
+                        <span class="value">@punchInTime</span>
+                    </div>
+                    <div class="attendance-row">
+                        <span class="label">Punch Out:</span>
+                        <span class="value">@punchOutTime</span>
+                    </div>
+                </div>
+                
+                <div class="attendance-actions mt-3">
+                    @if (showPunchIn)
+                    {
+                        <form asp-action="PunchIn" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-primary">Punch In</button>
+                        </form>
+                    }
+                    else if (showPunchOut)
+                    {
+                        <form asp-action="PunchOut" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-primary">Punch Out</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="text-muted">Attendance completed for today</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="stat-title">Available Leaves</div>
+                <div class="stat-value">@availableCasualLeave</div>
+                <div class="stat-subtext">Casual Leaves</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="stat-title">This Month</div>
+                <div class="stat-value">92%</div>
+                <div class="stat-subtext">Attendance</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="stat-title">Upcoming</div>
+                <div class="stat-value">2</div>
+                <div class="stat-subtext">Holidays</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Attendance History -->
+    <div class="card">
+        <div class="card-title">Attendance History</div>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Punch In</th>
+                        <th>Punch Out</th>
+                        <th>Status</th>
+                        <th>Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (attendanceHistory != null && attendanceHistory.Any())
+                    {
+                        foreach (var a in attendanceHistory)
+                        {
+                            var hoursWorked = a.PunchOutTime > a.PunchInTime 
+                                ? (a.PunchOutTime - a.PunchInTime).ToString(@"hh\:mm") 
+                                : "-";
+
+                            <tr>
+                                <td>@a.Date.ToString("dd MMM yyyy")</td>
+                                <td>@(a.PunchInTime.Year > 1753 ? a.PunchInTime.ToString("hh:mm tt") : "-")</td>
+                                <td>@(a.PunchOutTime.Year > 1753 ? a.PunchOutTime.ToString("hh:mm tt") : "-")</td>
+                                <td><span class="badge bg-@(a.Status == "Present" ? "success" : "danger")">@a.Status</span></td>
+                                <td>@hoursWorked</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No attendance records found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Live Clock
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+            const date = now.toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            document.getElementById('liveTime').textContent = time;
+            document.getElementById('liveDate').textContent = date;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+        
+        // Add animation to punch buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.classList.add('animate__animated', 'animate__pulse');
+            });
+            
+            btn.addEventListener('animationend', () => {
+                btn.classList.remove('animate__animated', 'animate__pulse');
+            });
+        });
+    </script>
+    }
+@*     <style>
+        .dashboard-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .clock-container {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .clock-time {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .clock-date {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .attendance-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .attendance-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .attendance-row .label {
+            color: var(--gray);
+        }
+        
+        .attendance-row .value {
+            font-weight: 600;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+        
+        .stat-title {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+        
+        .stat-subtext {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .table th {
+            background-color: #F8F9FA;
+            color: var(--dark);
+            font-weight: 600;
+            border-top: none;
+        }
+        
+        .table td {
+            vertical-align: middle;
+        }
+        
+        .badge {
+            padding: 0.35em 0.65em;
+            font-weight: 500;
+        }
+    </style>
+</section> *@

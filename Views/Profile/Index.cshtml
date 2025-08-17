@@ -1,0 +1,149 @@
+﻿@model Samai.Models.Employee
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="profile-container">
+    <div class="deloitte-card">
+        <!-- Employee Header -->
+        <div class="employee-header text-center p-4" style="background-color: #f8f9fa; border-bottom: 1px solid #e0e0e0;">
+            <h2 class="mb-1">@Model.Name</h2>
+            <h4 class="text-muted">@Model.CurrentPosition</h4>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-deloitte-success m-4">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <form asp-action="Update" method="post" class="p-4">
+            <!-- Personal Information -->
+            <h4 class="profile-section-title">
+                <i class="bi bi-person-lines-fill me-2"></i> Personal Information
+            </h4>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">Employee ID</label>
+                    <input class="form-control" value="@Model.EmployeeId" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" value="@Model.Email" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Date of Joining</label>
+                    <input class="form-control" value="@Model.DateofJoining.ToString("dd MMMM yyyy")" readonly>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <h4 class="profile-section-title">
+                <i class="bi bi-telephone-fill me-2"></i> Contact Information
+            </h4>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label asp-for="ContactNumber" class="form-label">Primary Contact</label>
+                    <input asp-for="ContactNumber" class="form-control">
+                    <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="OtherContactNumber" class="form-label">Emergency Contact</label>
+                    <input asp-for="OtherContactNumber" class="form-control">
+                    <span asp-validation-for="OtherContactNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="RelationAssociatedWithContactNumber" class="form-label">Relation</label>
+                    <input asp-for="RelationAssociatedWithContactNumber" class="form-control">
+                    <span asp-validation-for="RelationAssociatedWithContactNumber" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <label asp-for="Address" class="form-label">Address</label>
+                    <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <!-- Bank Details -->
+            <h4 class="profile-section-title">
+                <i class="bi bi-bank2 me-2"></i> Bank Details
+            </h4>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label asp-for="BankName" class="form-label">Bank Name</label>
+                    <input asp-for="BankName" class="form-control">
+                    <span asp-validation-for="BankName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="BankAccountNumber" class="form-label">Account Number</label>
+                    <input asp-for="BankAccountNumber" class="form-control">
+                    <span asp-validation-for="BankAccountNumber" class="text-danger small"></span>
+                </div>
+            </div>
+
+
+            <!-- Company Information -->
+            <h4 class="profile-section-title">
+                <i class="bi bi-building me-2"></i> Company Information
+            </h4>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Manager</label>
+                    <input class="form-control" value="@Model.ManagerName" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Project</label>
+                    <input class="form-control" value="@Model.ProjectName" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Team</label>
+                    <input class="form-control" value="@Model.TeamName" readonly>
+                </div>
+            </div>
+
+
+
+            <h4 class="profile-section-title">
+                <i class="bi bi-coin me-2"></i> CTC Information
+            </h4>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Current Ctc</label>
+                    <input class=" form-control" value="@Model.CurrentCTC" readonly />
+                </div>
+            </div>
+            <h4 class="profile-section-title">
+                <i class="bi bi-info-square-fill"></i> Other Information
+            </h4>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Aadhar Number</label>
+                    <input class="form-control" value="@Model.AadharNumber" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Pan Number</label>
+                    <input class="form-control" value="@Model.PanNumber" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Uan Number</label>
+                    <input class="form-control" value="@Model.UANNumber" readonly>
+                </div>
+            </div>
+
+
+            <!-- Save Button -->
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-deloitte-primary px-4">
+                    <i class="bi bi-save-fill me-2"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Samai.Models.Notification>
+@{
+    ViewBag.Title = "Notifications";
+}
+
+<h2>Notifications</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var notification in Model)
+        {
+            var isRead = false;
+
+            if (User.IsInRole("Manager")) isRead = notification.IsRead == "true";
+            else if (User.IsInRole("Admin")) isRead = notification.IsRead1 == "true";
+            else if (User.IsInRole("Admin1")) isRead = notification.IsRead2 == "true";
+            else if (User.IsInRole("Admin2")) isRead = notification.IsRead2 == "true";
+
+            <tr class="@(isRead ? "table-light" : "table-warning")">
+                <td>@notification.NotificationText</td>
+                <td>@(isRead ? "Read" : "Unread")</td>
+                <td>
+                    @if (!isRead)
+                    {
+                        <form method="post" asp-action="MarkAsRead" asp-controller="Notification">
+                            <input type="hidden" name="id" value="@notification.NotificationId" />
+                            <button type="submit" class="btn btn-sm btn-success">Mark as Read</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Already Read</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,59 @@
+﻿@model List<Samai.Models.CTC>
+
+@{
+    ViewData["Title"] = "CTC Management";
+}
+
+<h2>CTC Details</h2>
+
+<table class="table table-bordered" id="ctcTable">
+    <thead>
+        <tr>
+            <th>CTC ID </th>
+            <th>Employee ID</th>
+            <th>Yearly CTC</th>
+            <th>Monthly CTC</th>
+            <th>Inhand Salary</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr data-id="@c.CTCID">
+                <td>@c.CTCID</td>
+                <td>@c.EmployeeId</td>
+                <td>@c.YealyCtc</td>
+                <td>@c.MonthlyCTC</td>
+                <td>@c.InhandSalary</td>
+                <td>
+                    <button class="btn btn-sm btn-primary update-btn">Update</button>
+                </td>
+            </tr>
+            <tr class="hike-row d-none" id="row-@c.CTCID">
+                <td colspan="5">
+                    <form asp-action="UpdateHike" method="post">
+                        <input type="hidden" name="ctcId" value="@c.CTCID" />
+                        <label>Hike %:</label>
+                        <input type="number" step="0.1" name="hikePercentage" required />
+                        <button type="submit" class="btn btn-success btn-sm">Submit</button>
+                    </form>
+                    <div><b>Updated By:</b> @c.UpdateBy | <b>Updated On:</b> @c.UpdatedOn</div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".update-btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                const tr = btn.closest("tr");
+                const id = tr.getAttribute("data-id");
+                document.querySelectorAll(".hike-row").forEach(r => r.classList.add("d-none"));
+                document.getElementById("row-" + id).classList.remove("d-none");
+            });
+        });
+    </script>
+}

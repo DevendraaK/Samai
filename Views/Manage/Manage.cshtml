@@ -1,0 +1,82 @@
+﻿@model List<Samai.ViewModels.LeaveRequestViewModel>
+
+@{
+    ViewData["Title"] = "Manage Leave Requests";
+}
+
+<h2 class="mb-4">Manage Leave Requests</h2>
+
+<table class="table table-bordered table-hover shadow-sm">
+    <thead class="thead-dark bg-primary text-white">
+        <tr>
+            <th>Leave ID</th>
+            <th>Employee Name</th>
+            <th>Employee ID</th>
+            <th>Leave Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leave in Model)
+        {
+            string rowId = $"details-{leave.LeaveRequestId}";
+            <tr class="clickable-row" onclick="toggleDetails('@rowId')">
+                <td>@leave.LeaveRequestId</td>
+                <td>@leave.EmployeeName</td>
+                <td>@leave.EmployeeId</td>
+                <td>@leave.LeaveType</td>
+                <td>@leave.Status</td>
+                <td>
+                    @if (leave.Status == "Pending")
+                    {
+                        <span class="text-primary">Click row</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">@leave.Status</span>
+                    }
+                </td>
+            </tr>
+
+            <tr id="@rowId" style="display:none;" class="table-info">
+                <td colspan="6">
+                    <strong>Details:</strong><br />
+                    <b>Leave ID:</b> @leave.LeaveRequestId<br />
+                    <b>Employee Name:</b> @leave.EmployeeName<br />
+                    <b>Employee ID:</b> @leave.EmployeeId<br />
+                    <b>Leave Type:</b> @leave.LeaveType<br />
+                    <b>Start Date:</b> @leave.StartDate.ToShortDateString()<br />
+                    <b>End Date:</b> @leave.EndDate.ToShortDateString()<br />
+                    <b>Reason:</b> @leave.Reason<br />
+                    <b>Requested On:</b> @leave.RequestDate.ToShortDateString()
+
+                    @if (leave.Status == "Pending")
+                    {
+                        <hr />
+                        <form asp-action="HandleAction" method="post">
+                            <input type="hidden" name="leaveRequestId" value="@leave.LeaveRequestId" />
+                            <input type="hidden" name="actionType" id="action-@leave.LeaveRequestId" />
+                            <textarea name="comment" rows="2" class="form-control mb-2" placeholder="Enter comment (optional)..."></textarea>
+                            <button type="submit" class="btn btn-sm btn-success me-2" onclick="setAction('@leave.LeaveRequestId', 'Approve')">Approve</button>
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="setAction('@leave.LeaveRequestId', 'Reject')">Reject</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        function toggleDetails(rowId) {
+            const row = document.getElementById(rowId);
+            row.style.display = (row.style.display === "none" || row.style.display === "") ? "table-row" : "none";
+        }
+
+        function setAction(leaveId, actionType) {
+            document.getElementById('action-' + leaveId).value = actionType;
+        }
+    </script>
+}

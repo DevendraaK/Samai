@@ -1,0 +1,346 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SAMAI</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap & Icons -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/deloitte-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        /* YOUR ORIGINAL LOGO CSS - COMPLETELY UNCHANGED */
+        .deloitte-logo {
+            text-align: center;
+            margin-bottom: -100px;
+        }
+
+        .logo-text {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #1a252f, #0077B6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            position: relative;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+            .logo-text .last-i {
+                color: #0077B6;
+                -webkit-text-fill-color: initial;
+            }
+
+            .logo-text::after {
+                content: '';
+                position: absolute;
+                bottom: -0.2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 50%;
+                height: 2px;
+                background: linear-gradient(90deg, #0077B6, #00B4D8);
+                border-radius: 3px;
+                animation: pulse 2s infinite;
+            }
+
+        .logo-subtext {
+            font-size: 0.8rem;
+            color: #495057;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            opacity: 0.9;
+        }
+
+        /* SIDEBAR - REDUCED WIDTH */
+        .deloitte-sidebar {
+            background: linear-gradient(180deg, #1a365d 0%, #2c5282 100%);
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            width: 220px; /* Reduced from 250px to 220px */
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* NAVIGATION - COMPACT STYLING */
+        .sidebar-nav .nav-link {
+            color: #f8fafc !important;
+            font-weight: 500;
+            padding: 8px 14px; /* Reduced horizontal padding */
+            margin: 1px 6px; /* Reduced margins */
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+            .sidebar-nav .nav-link:hover {
+                background: rgba(255,255,255,0.18) !important;
+                color: #ffffff !important;
+                transform: translateX(5px);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+
+            .sidebar-nav .nav-link.active {
+                background: rgba(255,255,255,0.22) !important;
+                color: #ffffff !important;
+                border-left: 4px solid #00d4ff;
+                font-weight: 600;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            }
+
+            /* ICONS - BRIGHT AND VISIBLE */
+            .sidebar-nav .nav-link i {
+                color: #7dd3fc !important;
+                font-size: 1.1em;
+                width: 18px; /* Reduced from 20px */
+                text-align: center;
+            }
+
+            .sidebar-nav .nav-link:hover i,
+            .sidebar-nav .nav-link.active i {
+                color: #bfdbfe !important;
+            }
+
+        /* LOGOUT BUTTON */
+        .sidebar-nav .nav-item.mt-auto .nav-link {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            margin-top: 15px;
+            color: #fecaca !important;
+        }
+
+            .sidebar-nav .nav-item.mt-auto .nav-link:hover {
+                background: rgba(239,68,68,0.2) !important;
+                color: #ffffff !important;
+            }
+
+            .sidebar-nav .nav-item.mt-auto .nav-link i {
+                color: #f87171 !important;
+            }
+
+        /* MAIN CONTENT - REDUCED GAP */
+        .main-content {
+            margin-left: 220px; /* Reduced from 250px to match sidebar width */
+            min-height: 100vh;
+            padding-left: 0; /* Remove extra padding */
+        }
+
+        /* SIDEBAR HEADER SPACING */
+        .sidebar-header {
+            padding: 15px 10px 30px 10px; /* Reduced side padding */
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 15px;
+        }
+
+        /* CONTAINER FLUID ADJUSTMENT */
+        .container-fluid {
+            padding-left: 20px !important; /* Reduced from default Bootstrap padding */
+            padding-right: 20px !important;
+        }
+
+        /* FOOTER ADJUSTMENT */
+        footer {
+            margin-left: 220px !important; /* Match sidebar width */
+        }
+
+        /* RESPONSIVE DESIGN */
+        @@media (max-width: 768px) {
+            .deloitte-sidebar
+
+        {
+            width: 60px; /* Reduced from 70px */
+            overflow: hidden;
+        }
+
+        .main-content {
+            margin-left: 60px;
+        }
+
+        footer {
+            margin-left: 60px !important;
+        }
+
+        .sidebar-nav .nav-link span,
+        .logo-subtext {
+            display: none;
+        }
+
+        .sidebar-nav .nav-link {
+            justify-content: center;
+            padding: 10px 6px;
+            margin: 1px 4px;
+        }
+
+        }
+
+        @@media (max-width: 576px) {
+            .deloitte-sidebar
+
+        {
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+
+        .main-content {
+            margin-left: 0;
+        }
+
+        footer {
+            margin-left: 0 !important;
+        }
+
+        .sidebar-nav .nav-link span,
+        .logo-subtext {
+            display: inline;
+        }
+
+        .sidebar-nav .nav-link {
+            justify-content: flex-start;
+            padding: 8px 14px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar deloitte-sidebar d-flex flex-column">
+            <!-- YOUR ORIGINAL LOGO SECTION - UNCHANGED -->
+            <div class="sidebar-header">
+                <div class="deloitte-logo">
+                    <div class="logo-text">Sama<span class="last-i">i</span></div>
+                    <div class="logo-subtext">AI Empowering Time.</div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav" style="margin-bottom:150px">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" asp-controller="Dashboard" asp-action="Index">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Profile" asp-action="Index">
+                            <i class="bi bi-person me-2"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Leave" asp-action="Apply">
+                            <i class="bi bi-calendar-plus me-2"></i>
+                            <span>Apply Leave</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Notification" asp-action="Index">
+                            <i class="bi bi-bell me-2"></i>
+                            <span>Notifications</span>
+                        </a>
+                    </li>
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Manage" asp-action="Index">
+                                <i class="bi bi-clipboard-check me-2"></i>
+                                <span>Approve Leave</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="CTC" asp-action="Index">
+                                <i class="bi bi-cash-coin me-2"></i>
+                                <span>Manage CTC</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Profile" asp-action="Edit">
+                                <i class="bi bi-pencil-square me-2"></i>
+                                <span>Edit Profile</span>
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Logout at bottom -->
+                    <li class="nav-item mt-auto">
+                        <form method="post" asp-controller="Account" asp-action="Logout">
+                            <button type="submit" class="nav-link btn btn-link text-start w-100">
+                                <i class="bi bi-box-arrow-left me-2"></i>
+                                <span>Logout</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content Area - CLOSER TO SIDEBAR -->
+        <div class="main-content flex-grow-1">
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light border-top py-3 mt-auto">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span class="text-muted">&copy; @DateTime.Now.Year - SAMAI</span>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="text-primary fw-semibold">Deloitte Design System</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+            const currentController = '@ViewContext.RouteData.Values["controller"]';
+
+            $('.sidebar-nav .nav-link').removeClass('active');
+            $('.sidebar-nav .nav-link').each(function() {
+                const $link = $(this);
+                const controller = $link.attr('asp-controller');
+
+                if (controller === currentController) {
+                    $link.addClass('active');
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
