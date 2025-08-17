@@ -23,20 +23,11 @@ namespace Samai.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configure LeaveRequest relationships
             modelBuilder.Entity<LeaveRequest>()
                 .HasOne(lr => lr.Employee)
                 .WithMany(e => e.LeaveRequests)
                 .HasForeignKey(lr => lr.EmployeeId)
-                .OnDelete(DeleteBehavior.ClientCascade); // Changed from Cascade
-
-            //modelBuilder.Entity<LeaveRequest>()
-            //    .HasOne(lr => lr.Manager) // Keep your existing Manager navigation
-            //    .WithMany()
-            //    .HasForeignKey(lr => lr.ManagerId)
-            //    .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade
-
-            // Employee self-reference
+                .OnDelete(DeleteBehavior.ClientCascade);
             modelBuilder.Entity<Employee>()
                 .HasMany(e => e.TeamMembers)
                 .WithOne(e => e.Manager)
