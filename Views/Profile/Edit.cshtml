@@ -1,0 +1,295 @@
+﻿@model Samai.Models.Employee
+@{
+    ViewData["Title"] = "Edit Employee Profile";
+}
+
+<div class="profile-container">
+    <div class="deloitte-card">
+        <!-- Header -->
+        <div class="employee-header text-center p-4" style="background-color: #f8f9fa; border-bottom: 1px solid #e0e0e0;">
+            <h2 class="mb-1">Edit Employee Profile</h2>
+            <h4 class="text-muted">Administrative Access</h4>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success m-4">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger m-4">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <div class="p-4">
+            <!-- Employee Selection -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Select Employee</label>
+                    <select id="employeeSelect" class="form-select">
+                        <option value="">-- Select Employee --</option>
+                        @foreach (var emp in ViewBag.EmployeeList)
+                        {
+                            <option value="@emp.EmployeeId">@emp.Name (@emp.EmployeeId)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div id="employeeForm" style="display: none;">
+                <form asp-action="EditEmployee" method="post" id="editForm">
+                    <input type="hidden" id="employeeId" name="EmployeeId" />
+
+                    <!-- Personal Information -->
+                    <h4 class="profile-section-title">
+                        <i class="bi bi-person-lines-fill me-2"></i> Personal Information
+                    </h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Employee ID</label>
+                            <input id="empId" class="form-control" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Name</label>
+                            <input id="name" name="Name" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Position</label>
+                            <input id="currentPosition" name="CurrentPosition" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Email</label>
+                            <input id="email" class="form-control" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date of Joining</label>
+                            <input id="dateofJoining" class="form-control" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <h4 class="profile-section-title">
+                        <i class="bi bi-telephone-fill me-2"></i> Contact Information
+                    </h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Primary Contact</label>
+                            <input id="contactNumber" name="ContactNumber" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Emergency Contact</label>
+                            <input id="otherContactNumber" name="OtherContactNumber" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Relation</label>
+                            <input id="relationAssociatedWithContactNumber" name="RelationAssociatedWithContactNumber" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <textarea id="address" name="Address" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bank Details -->
+                    <h4 class="profile-section-title">
+                        <i class="bi bi-bank2 me-2"></i> Bank Details
+                    </h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Bank Name</label>
+                            <input id="bankName" name="BankName" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Account Number</label>
+                            <input id="bankAccountNumber" name="BankAccountNumber" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Company Information -->
+                    <h4 class="profile-section-title">
+                        <i class="bi bi-building me-2"></i> Company Information
+                    </h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Manager</label>
+                            <input id="managerName" name="ManagerName" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Project</label>
+                            <input id="projectName" name="ProjectName" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Team</label>
+                            <input id="teamName" name="TeamName" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- CTC Information -->
+                    <h4 class="profile-section-title">
+                        <i class="bi bi-coin me-2"></i> CTC Information
+                    </h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Current CTC</label>
+                            <input id="currentCTC" name="CurrentCTC" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Other Information -->
+                    <h4 class="profile-section-title">
+                        <i class="bi bi-info-square-fill me-2"></i> Other Information
+                    </h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Aadhar Number</label>
+                            <input id="aadharNumber" class="form-control" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Pan Number</label>
+                            <input id="panNumber" class="form-control" readonly>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">UAN Number</label>
+                            <input id="uanNumber" class="form-control" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="text-end mt-4">
+                        <button type="button" class="btn btn-primary px-4" onclick="showPasswordModal()">
+                            <i class="bi bi-save-fill me-2"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Password Modal -->
+<div class="modal fade" id="passwordModal" tabindex="-1" aria-labelledby="passwordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px 15px 0 0;">
+                <h5 class="modal-title" id="passwordModalLabel">
+                    <i class="bi bi-shield-lock-fill me-2"></i>Security Verification
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center mb-3">
+                    <div class="security-icon mb-3">
+                        <i class="bi bi-lock-fill" style="font-size: 3rem; color: #667eea;"></i>
+                    </div>
+                    <p class="text-muted">Please enter your password to confirm the changes</p>
+                </div>
+                <div class="form-floating">
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Password" style="border-radius: 10px;">
+                    <label for="confirmPassword">Password</label>
+                </div>
+                <div id="passwordError" class="text-danger small mt-2" style="display: none;">
+                    <i class="bi bi-exclamation-circle-fill me-1"></i>Password is required
+                </div>
+            </div>
+            <div class="modal-footer" style="border-radius: 0 0 15px 15px; background-color: #f8f9fa;">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 8px;">
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="confirmSave()" style="border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                    <i class="bi bi-check-circle me-1"></i>Confirm & Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#employeeSelect').change(function() {
+                var selectedEmployee = $(this).val();
+                if (selectedEmployee) {
+                    loadEmployeeData(selectedEmployee);
+                } else {
+                    $('#employeeForm').hide();
+                }
+            });
+        });
+
+        function loadEmployeeData(employeeId) {
+            $.get('@Url.Action("GetEmployeeData", "Profile")', { employeeId: employeeId })
+                .done(function(data) {
+                    // Populate form fields
+                    $('#employeeId').val(data.employeeId);
+                    $('#empId').val(data.employeeId);
+                    $('#name').val(data.name);
+                    $('#email').val(data.email);
+                    $('#currentPosition').val(data.currentPosition);
+                    $('#dateofJoining').val(new Date(data.dateofJoining).toLocaleDateString());
+                    $('#contactNumber').val(data.contactNumber);
+                    $('#otherContactNumber').val(data.otherContactNumber);
+                    $('#relationAssociatedWithContactNumber').val(data.relationAssociatedWithContactNumber);
+                    $('#address').val(data.address);
+                    $('#bankName').val(data.bankName);
+                    $('#bankAccountNumber').val(data.bankAccountNumber);
+                    $('#managerName').val(data.managerName);
+                    $('#projectName').val(data.projectName);
+                    $('#teamName').val(data.teamName);
+                    $('#currentCTC').val(data.currentCTC);
+                    $('#aadharNumber').val(data.aadharNumber);
+                    $('#panNumber').val(data.panNumber);
+                    $('#uanNumber').val(data.uanNumber);
+
+                    $('#employeeForm').show();
+                })
+                .fail(function() {
+                    alert('Error loading employee data');
+                });
+        }
+
+        function showPasswordModal() {
+            $('#passwordModal').modal('show');
+            $('#confirmPassword').focus();
+        }
+
+        function confirmSave() {
+            var password = $('#confirmPassword').val();
+            if (!password) {
+                $('#passwordError').show();
+                return;
+            }
+
+            $('#passwordError').hide();
+
+            // Add password to form and submit
+            $('<input>').attr({
+                type: 'hidden',
+                name: 'password',
+                value: password
+            }).appendTo('#editForm');
+
+            $('#passwordModal').modal('hide');
+            $('#editForm').submit();
+        }
+
+        // Clear password error when typing
+        $('#confirmPassword').on('input', function() {
+            $('#passwordError').hide();
+        });
+
+        // Allow Enter key to confirm password
+        $('#confirmPassword').keypress(function(e) {
+            if (e.which == 13) {
+                confirmSave();
+            }
+        });
+    </script>
+}
