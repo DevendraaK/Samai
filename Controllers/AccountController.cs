@@ -53,7 +53,7 @@ namespace Samai.Controllers
             };
             DateTime jobDate = DateTime.Today; // ya jo bhi date check karni hai
 
-            string hasJobExecuted = _context.AttedanceJobs.Where(o => o.JobDate == DateTime.Today).Select(o => o.HasJobExecuted).FirstOrDefault(); // yeh property ka naam hona chahiye.FirstOrDefault();
+            string hasJobExecuted = _context.AttedanceJobs.Where(o => o.JobDate == DateTime.Today).Select(o => o.HasJobExecuted).FirstOrDefault(); 
 
             if (employee.Role == "Admin" && hasJobExecuted!="Yes")
             {
